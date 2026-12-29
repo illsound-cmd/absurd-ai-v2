@@ -1,0 +1,181 @@
+/* ==========================================================================
+   ABSURD.AI v2 — Design Tokens & Base Reset
+   Swiss International Typographic Style × Teenage Engineering Field System
+   Strict 3-color palette: Neutral Ground, Neutral Ink/Hairlines, #FF4400 Accent
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Ground (achromatic neutral) */
+  --bg-chassis: #0C0C0C;
+  --bg-module: #131313;
+  --bg-well: #090909;
+  --bg-key: #1B1B1B;
+  --bg-key-hover: #242424;
+
+  /* Ink & hairlines (achromatic neutral) */
+  --ink-primary: #F2F2EE;
+  --ink-secondary: #969690;
+  --ink-muted: #5C5C57;
+  --ink-inverse: #0C0C0C;
+  --line-hair: #262626;
+  --line-strong: #3A3A36;
+
+  /* Single Signal Accent — International Signal Orange */
+  --accent: #FF4400;
+  --accent-hover: #FF571A;
+  --accent-tint: rgba(255, 68, 0, 0.12);
+  --accent-ink: #FFFFFF;
+
+  /* Typography */
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-key: 2px;
+
+  /* Tactile hardware shadows (achromatic only) */
+  --shadow-key: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 rgba(0, 0, 0, 0.55);
+  --shadow-key-pressed: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+  --backdrop-scrim: rgba(0, 0, 0, 0.78);
+  --mutate-top-specular: rgba(255, 255, 255, 0.28);
+  --mutate-bottom-edge: rgba(0, 0, 0, 0.48);
+
+  /* Layout metrics */
+  --dock-height: 76px;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  /* Ground (achromatic neutral) */
+  --bg-chassis: #ECECE9;
+  --bg-module: #F6F6F4;
+  --bg-well: #FFFFFF;
+  --bg-key: #E4E4DF;
+  --bg-key-hover: #DADAD4;
+
+  /* Ink & hairlines (achromatic neutral) */
+  --ink-primary: #111111;
+  --ink-secondary: #52524E;
+  --ink-muted: #868680;
+  --ink-inverse: #F6F6F4;
+  --line-hair: #D4D4CE;
+  --line-strong: #111111;
+
+  /* Single Signal Accent — International Signal Orange */
+  --accent: #FF4400;
+  --accent-hover: #E03B00;
+  --accent-tint: rgba(255, 68, 0, 0.10);
+  --accent-ink: #FFFFFF;
+
+  /* Tactile hardware shadows (achromatic only) */
+  --shadow-key: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 1px 0 rgba(17, 17, 17, 0.16);
+  --shadow-key-pressed: inset 0 1px 2px rgba(17, 17, 17, 0.22);
+  --backdrop-scrim: rgba(17, 17, 17, 0.48);
+  --mutate-top-specular: rgba(255, 255, 255, 0.34);
+  --mutate-bottom-edge: rgba(17, 17, 17, 0.28);
+
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   Base Reset
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-chassis);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Ultra-Thin Monochrome Scrollbars (6px)
+   -------------------------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--line-strong);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

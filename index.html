@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABSURD.AI // Modular Conceptual Prompt Synthesizer</title>
+    <meta
+      name="description"
+      content="Ultraminimalistic Swiss × Teenage Engineering modular conceptual art and Midjourney v9 prompt synthesizer with 2,569 bilingual EN/RU objects, 20 curator principles, 15 conceptual themes, and A×B cross-breeding."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('absurd_v2_theme');
+          document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+          var l = localStorage.getItem('absurd_v2_lang');
+          document.documentElement.lang = l === 'en' ? 'en' : 'ru';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
