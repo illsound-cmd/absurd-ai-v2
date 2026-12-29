@@ -75,8 +75,14 @@ assert.notDeepEqual(
 // 5. Cross-breed fusion templates for all 5 modes
 const modes: FusionMode[] = ['hybrid', 'grafted', 'inside', 'made_of', 'balanced'];
 for (const mode of modes) {
-  const fused = FUSION_TEMPLATES[mode]('samovar', 'typewriter');
-  assert.ok(fused.includes('samovar') && fused.includes('typewriter'), `Mode ${mode} missing operands`);
+  const fused = FUSION_TEMPLATES[mode](
+    baseParams.objA.toLowerCase(),
+    baseParams.objB.toLowerCase(),
+  );
+  assert.ok(
+    fused.includes('brass samovar') && fused.includes('typewriter'),
+    `Mode ${mode} missing operands`,
+  );
   const res = synthesizeLayers(
     { ...baseParams, crossBreed: true, fusionMode: mode },
     'full',
